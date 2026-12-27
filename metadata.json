@@ -1,0 +1,6 @@
+{
+  "name": "Krikbuzz Live",
+  "description": "Real-time cricket match centre with live WebSocket ball feed, replay catch-up, interactive bat-and-ball pitch animations, over predictions, leaderboard, moderated fan chat, and grounded AI commentary and Q&A.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

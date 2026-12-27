@@ -1,0 +1,326 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Barlow Condensed', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes scorePop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.16); color: #10B981; }
+  100% { transform: scale(1); }
+}
+
+@keyframes scorePopSix {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.22); color: #F59E0B; }
+  100% { transform: scale(1); }
+}
+
+@keyframes scorePopWicket {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-4px); color: #EF4444; }
+  40% { transform: translateX(4px); color: #EF4444; }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes ballSlideIn {
+  0% { opacity: 0; transform: translateY(-8px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes bannerBurst {
+  0% { opacity: 0; transform: translateY(10px) scale(0.92); }
+  18% { opacity: 1; transform: translateY(0) scale(1.03); }
+  30% { transform: translateY(0) scale(1); }
+  82% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-8px) scale(0.97); }
+}
+
+@keyframes overOrbIn {
+  0% { opacity: 0; transform: scale(0.6); }
+  65% { transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-score-pop {
+  animation: scorePop 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-score-six {
+  animation: scorePopSix 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-score-wicket {
+  animation: scorePopWicket 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-ball-in {
+  animation: ballSlideIn 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-banner-burst {
+  animation: bannerBurst 2100ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-over-orb {
+  animation: overOrbIn 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom subtle scrollbars for feed & chat panels */
+.clean-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.clean-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.clean-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+.clean-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Safe area padding for mobile bottom navigation */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ==================== OPENING CRICKET LOGO ANIMATION ==================== */
+@keyframes kbSeamSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes kbOrbitSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes kbBallHero {
+  0% {
+    opacity: 0;
+    transform: translate(-155px, 34px) scale(0.45) rotate(-420deg);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(-18px, 6px) scale(0.92) rotate(-90deg);
+  }
+  36% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.18) rotate(0deg);
+  }
+  52% {
+    transform: translate(0, 0) scale(0.94) rotate(22deg);
+  }
+  70% {
+    transform: translate(0, 0) scale(1.03) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes kbBatSwing {
+  0% {
+    opacity: 0;
+    transform: rotate(-68deg) scale(0.88);
+  }
+  18% {
+    opacity: 1;
+    transform: rotate(-56deg) scale(0.96);
+  }
+  35% {
+    opacity: 1;
+    transform: rotate(28deg) scale(1.04);
+  }
+  52% {
+    opacity: 1;
+    transform: rotate(40deg) scale(1);
+  }
+  72% {
+    opacity: 0.9;
+    transform: rotate(-34deg) scale(0.96);
+  }
+  100% {
+    opacity: 0.85;
+    transform: rotate(-38deg) scale(0.95);
+  }
+}
+
+@keyframes kbBailLeft {
+  0%, 33% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  62% { transform: translate(-28px, -32px) rotate(-190deg); opacity: 0.9; }
+  100% { transform: translate(-38px, -18px) rotate(-250deg); opacity: 0; }
+}
+
+@keyframes kbBailRight {
+  0%, 33% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  62% { transform: translate(30px, -28px) rotate(210deg); opacity: 0.9; }
+  100% { transform: translate(42px, -12px) rotate(280deg); opacity: 0; }
+}
+
+@keyframes kbTrailFlash {
+  0% { opacity: 0; stroke-dashoffset: 180; }
+  20% { opacity: 1; }
+  36% { opacity: 0.95; stroke-dashoffset: 0; }
+  58% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes kbCrestDraw {
+  0% { stroke-dashoffset: 500; opacity: 0; transform: scale(0.82); transform-origin: 110px 110px; }
+  35% { opacity: 0.4; }
+  68% { stroke-dashoffset: 0; opacity: 1; transform: scale(1.03); transform-origin: 110px 110px; }
+  100% { stroke-dashoffset: 0; opacity: 1; transform: scale(1); transform-origin: 110px 110px; }
+}
+
+@keyframes kbShockwave {
+  0%, 32% { opacity: 0; transform: scale(0.4); }
+  38% { opacity: 0.95; transform: scale(0.85); }
+  80% { opacity: 0; transform: scale(2.4); }
+  100% { opacity: 0; transform: scale(2.6); }
+}
+
+@keyframes kbSpark {
+  0%, 33% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  40% { opacity: 1; transform: translate(calc(var(--kb-tx) * 0.4), calc(var(--kb-ty) * 0.4)) scale(1.2); }
+  85% { opacity: 0; transform: translate(var(--kb-tx), var(--kb-ty)) scale(0.2); }
+  100% { opacity: 0; }
+}
+
+@keyframes kbTitleRise {
+  0%, 30% { opacity: 0; transform: translateY(20px) scale(0.96); }
+  58% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes kbShimmer {
+  0%, 40% { background-position: -180% 0; }
+  100% { background-position: 180% 0; }
+}
+
+.kb-seam-spin {
+  animation: kbSeamSpin 9s linear infinite;
+}
+
+.kb-seam-spin-fast {
+  animation: kbSeamSpin 1.15s linear infinite;
+}
+
+.kb-orbit-slow {
+  animation: kbOrbitSlow 22s linear infinite;
+}
+
+.kb-ball-hero {
+  transform-origin: 110px 110px;
+  animation: kbBallHero 1.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.kb-bat-swing {
+  animation: kbBatSwing 1.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.kb-bail-left {
+  transform-origin: 100px 70px;
+  animation: kbBailLeft 1.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.kb-bail-right {
+  transform-origin: 120px 70px;
+  animation: kbBailRight 1.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.kb-trail-flash {
+  stroke-dasharray: 180;
+  animation: kbTrailFlash 1.6s ease-out forwards;
+}
+
+.kb-crest-draw {
+  stroke-dasharray: 500;
+  animation: kbCrestDraw 1.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.kb-shockwave {
+  animation: kbShockwave 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.kb-shockwave-2 {
+  animation: kbShockwave 1.9s 0.08s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.kb-spark {
+  animation: kbSpark 1.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.kb-title-rise {
+  animation: kbTitleRise 1.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.kb-shimmer-text {
+  background: linear-gradient(105deg, #ffffff 34%, #fde68a 47%, #10b981 54%, #ffffff 66%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: kbShimmer 1.9s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-score-pop,
+  .animate-score-six,
+  .animate-score-wicket,
+  .animate-ball-in,
+  .animate-banner-burst,
+  .animate-over-orb,
+  .kb-seam-spin,
+  .kb-seam-spin-fast,
+  .kb-orbit-slow,
+  .kb-ball-hero,
+  .kb-bat-swing,
+  .kb-bail-left,
+  .kb-bail-right,
+  .kb-trail-flash,
+  .kb-crest-draw,
+  .kb-shockwave,
+  .kb-shockwave-2,
+  .kb-spark,
+  .kb-title-rise,
+  .kb-shimmer-text {
+    animation: none !important;
+  }
+  .kb-shimmer-text {
+    color: #ffffff;
+  }
+}
